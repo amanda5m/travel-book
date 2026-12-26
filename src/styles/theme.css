@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Winter Fuji 預設色系；每個行程的 theme 會以 inline style 覆寫這些變數 */
+:root {
+  --tb-primary: #79c1e4;
+  --tb-primary-deep: #2e7ea6;
+  --tb-ice: #eaf6fc;
+  --tb-snow: #f8fcfe;
+  --tb-dusk: #8d8198;
+  --tb-dusk-deep: #5d5470;
+  --tb-accent: #f0956b;
+  --tb-ink: #3a4552;
+  --tb-ink-soft: #7b8794;
+  --tb-paper: #f2f7fa;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-tb-paper font-tb text-tb-ink antialiased;
+  }
+  * {
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  /* 手繪風：圓角＋虛線邊＋柔和陰影 */
+  .tb-card {
+    @apply rounded-tb-lg border-2 bg-white shadow-tb;
+    border-color: var(--tb-ice);
+  }
+  .tb-card-dashed {
+    @apply rounded-tb-lg border-2 border-dashed bg-white/70;
+    border-color: var(--tb-primary);
+  }
+  .tb-chip {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold;
+  }
+  .tb-input {
+    @apply w-full rounded-tb border-2 bg-white px-3 py-2 text-sm outline-none;
+    border-color: var(--tb-ice);
+  }
+  .tb-input:focus {
+    border-color: var(--tb-primary);
+  }
+  .tb-label {
+    @apply mb-1 block text-xs font-bold text-tb-ink-soft;
+  }
+  .tb-btn {
+    @apply inline-flex items-center justify-center gap-1 rounded-tb px-3 py-2 text-sm font-bold transition active:scale-95;
+  }
+  .tb-btn-primary {
+    @apply tb-btn text-white;
+    background: var(--tb-primary-deep);
+  }
+  .tb-btn-accent {
+    @apply tb-btn text-white;
+    background: var(--tb-accent);
+  }
+  .tb-btn-ghost {
+    @apply tb-btn border-2 bg-white;
+    border-color: var(--tb-ice);
+    color: var(--tb-ink-soft);
+  }
+  .tb-scribble {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--tb-accent);
+    text-underline-offset: 4px;
+  }
+  .tb-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

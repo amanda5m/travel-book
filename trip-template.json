@@ -1,0 +1,172 @@
+{
+  "_fieldNotes": {
+    "_说明": "此為標準化行程範本。TypeScript interface 見 src/types/models.ts；匯入方式見 README.md「新增新行程」。",
+    "id": "行程唯一識別（換新行程時務必更改，避免覆蓋舊資料）",
+    "slug": "英數代稱，用於匯出檔名",
+    "name": "行程名稱（顯示用）",
+    "status": "planning 籌備中 / active 進行中 / archived 已封存唯讀",
+    "shareCode": "分享碼；分享連結為 #/join/<shareCode>",
+    "editPin": "解鎖確認碼編輯用 PIN",
+    "theme": "主題色系 Token（冬季富士／任意風格），前端以 CSS 變數套用",
+    "startDate / endDate": "行程起訖 ISO 日期",
+    "settings.exchangeRate": "1 日幣＝多少台幣，可隨時修改",
+    "members[].participation": "{start,end} 或 null＝全程；分攤與「只看我」篩選依此計算",
+    "stays[]": "住宿：入住/退房日期、確認碼/PIN、價格（日幣/台幣）、狀態",
+    "itinerary[]": "每日行程卡片：date、time、交通方式、停留時間、參與人員、雨備；isCore+baseline 供「還原預設」",
+    "expenses[]": "記帳：payerId、participantIds、scope(group 共同分攤 / personal 個人自付)、isPaid",
+    "transport[]": "交通段落：bookingStatus(booked/to-book/unknown)、personalOwner 個人班次",
+    "packing[]": "行李：scope(shared/personal)、checkedBy 各自勾選",
+    "spots[]": "踩點攻略：必拍重點、建議時段、公休排隊、預約狀態、雨備、Maps/相簿連結、photoData(壓縮後 WebP dataURL)",
+    "travelNotes": "IC 卡／票券提醒",
+    "activity[]": "變更紀錄（最後修改人與時間）",
+    "updatedBy / updatedAt": "每筆編輯記錄修改人與時間"
+  },
+  "trip": {
+    "id": "trip-example",
+    "slug": "example",
+    "name": "範本行程（請改名）",
+    "status": "planning",
+    "shareCode": "EXAMPLE",
+    "editPin": "0000",
+    "theme": {
+      "primary": "#79c1e4",
+      "primaryDeep": "#2e7ea6",
+      "ice": "#eaf6fc",
+      "snow": "#f8fcfe",
+      "dusk": "#8d8198",
+      "duskDeep": "#5d5470",
+      "accent": "#f0956b",
+      "ink": "#3a4552",
+      "inkSoft": "#7b8794",
+      "paper": "#f2f7fa"
+    },
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-05",
+    "settings": { "exchangeRate": 0.22 },
+    "members": [
+      {
+        "id": "m-example-1",
+        "nickname": "旅長",
+        "pin": "0000",
+        "color": "#f0956b",
+        "participation": { "start": "2027-01-01", "end": "2027-01-05" },
+        "isOrganizer": true
+      }
+    ],
+    "stays": [
+      {
+        "id": "stay-example-1",
+        "startDate": "2027-01-01",
+        "endDate": "2027-01-03",
+        "hotel": "範本飯店",
+        "area": "示例區域",
+        "nights": 2,
+        "status": "to-book",
+        "priceJpy": 20000,
+        "priceTwd": 4400,
+        "confirmationCode": "",
+        "pin": "",
+        "checkIn": "15:00",
+        "checkOut": "10:00",
+        "notes": "",
+        "isCore": false
+      }
+    ],
+    "itinerary": [
+      {
+        "id": "it-example-1",
+        "date": "2027-01-01",
+        "time": "10:00",
+        "title": "範本行程卡片",
+        "area": "示例區域",
+        "transport": "train",
+        "transportNote": "",
+        "stayMinutes": 60,
+        "lodging": "範本飯店",
+        "participantIds": [],
+        "category": "sight",
+        "note": "",
+        "rainPlan": "",
+        "isCore": false,
+        "order": 0
+      }
+    ],
+    "expenses": [
+      {
+        "id": "ex-example-1",
+        "date": "2027-01-01",
+        "item": "範本花費",
+        "category": "food",
+        "customCategory": "",
+        "amount": 1000,
+        "currency": "JPY",
+        "payerId": "m-example-1",
+        "participantIds": ["m-example-1"],
+        "scope": "group",
+        "ownerId": null,
+        "isPaid": true,
+        "note": ""
+      }
+    ],
+    "transport": [
+      {
+        "id": "tl-example-1",
+        "date": "2027-01-01",
+        "from": "示例 A",
+        "to": "示例 B",
+        "mode": "train",
+        "detail": "班次待確認",
+        "bookingStatus": "unknown",
+        "personalOwner": null,
+        "participantIds": [],
+        "note": "",
+        "isCore": false
+      }
+    ],
+    "packing": [
+      {
+        "id": "pk-example-1",
+        "scope": "shared",
+        "ownerId": null,
+        "label": "範本共用物品",
+        "category": "通用",
+        "note": "",
+        "checkedBy": []
+      }
+    ],
+    "spots": [
+      {
+        "id": "sp-example-1",
+        "name": "範本踩點",
+        "category": "sight",
+        "area": "示例區域",
+        "date": "2027-01-01",
+        "visited": false,
+        "note": "",
+        "mustSee": "",
+        "bestTime": "",
+        "closedAndQueue": "",
+        "bookingStatus": "none",
+        "bookingNote": "",
+        "rainPlan": "",
+        "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E7%AF%84%E6%9C%AC%E8%B8%A9%E9%BB%9E",
+        "albumUrl": "",
+        "photoData": ""
+      }
+    ],
+    "travelNotes": "IC 卡／票券提醒：待確認",
+    "activity": [
+      {
+        "id": "act-example-1",
+        "at": "2026-12-26T00:00:00.000Z",
+        "by": null,
+        "message": "自 trip-template.json 建立"
+      }
+    ],
+    "meta": {
+      "createdAt": "2026-12-26T00:00:00.000Z",
+      "updatedAt": "2026-12-26T00:00:00.000Z",
+      "lastEditedBy": null
+    }
+  }
+}
